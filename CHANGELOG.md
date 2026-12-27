@@ -1,3 +1,7 @@
+# 2026-12-27
+
+* Add `vim:setBlockCursorColor(color)` to customize the color of the block cursor overlay.
+
 # 2021-02-13
 
 * Added a function for running an accessibility test suite against any field: `hs.hotkey.bind(mods, key, VimMode.utils.debug.testAccessibilityField)`

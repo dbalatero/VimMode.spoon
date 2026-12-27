@@ -2,16 +2,16 @@ local AccessibilityBuffer = dofile(vimModeScriptPath .. "lib/accessibility_buffe
 
 local BlockCursor = {}
 
+local rectangleElementIndex = 1
+
 function BlockCursor:new(vim)
   local canvas = hs.canvas.new({ x = 0, y = 0, h = 1, w = 1 })
-  local rectangleElementIndex = 1
 
   canvas:level('overlay')
   canvas:insertElement(
     {
       type = 'rectangle',
       action = 'fill',
-      fillColor = { red = 0, green = 0, blue = 0, alpha = 0.2 },
       frame = { x = "0%", y = "0%", h = "100%", w = "100%", },
       withShadow = false
     },
@@ -37,9 +37,18 @@ function BlockCursor:new(vim)
   return cursor
 end
 
+function BlockCursor:updateColor()
+  self.canvas:elementAttribute(
+    rectangleElementIndex,
+    'fillColor',
+    self.vim.config.blockCursor.color
+  )
+end
+
 function BlockCursor:show()
   if self.canvas:isShowing() then return nil end
 
+  self:updateColor()
   self.redrawTimer:start()
   self.canvas:show()
 end

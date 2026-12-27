@@ -7,6 +7,10 @@ describe("Config", function()
 
       assert.are.equals(true, config.shouldShowAlertInNormalMode)
       assert.are.equals("Courier New", config.alert.font)
+      assert.are.same(
+        { red = 0, green = 0, blue = 0, alpha = 0.2 },
+        config.blockCursor.color
+      )
     end)
   end)
 

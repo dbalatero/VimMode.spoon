@@ -9,6 +9,9 @@ function Config:new(options)
       font = "Courier New"
     },
     betaFeatures = {},
+    blockCursor = {
+      color = { red = 0, green = 0, blue = 0, alpha = 0.2 }
+    },
     fallbackOnlyApps = {},
     fallbackOnlyUrlPatterns = {},
     shouldShowAlertInNormalMode = true,

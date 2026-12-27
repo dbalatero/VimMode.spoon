@@ -389,6 +389,13 @@ function VimMode:setAlertFont(name)
   return self
 end
 
+function VimMode:setBlockCursorColor(color)
+  self.config.blockCursor.color = color
+  self.blockCursor:updateColor()
+
+  return self
+end
+
 function VimMode:disableHotPatcher()
   self.hotPatcher:stop()
 
