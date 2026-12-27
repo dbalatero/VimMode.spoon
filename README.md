@@ -273,6 +273,12 @@ To enable:
 vim:enableBetaFeature('block_cursor_overlay')
 ```
 
+To change the color:
+
+```lua
+vim:setBlockCursorColor({ red = 1, green = 1, blue = 1, alpha = 0.4 })
+```
+
 **Discussed in**: [#63](https://github.com/dbalatero/VimMode.spoon/issues/63)
 
 ### Enforce fallback mode with URL patterns
